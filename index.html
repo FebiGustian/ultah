@@ -1,0 +1,518 @@
+HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Luxury Gift 🎁</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-gradient: radial-gradient(circle at center, #3d030a 0%, #1a0104 100%);
+      --text-gold: linear-gradient(135deg, #ffe0a3 0%, #d4af37 50%, #a37c14 100%);
+      --gold-solid: #d4af37;
+      --gold-light: rgba(212, 175, 55, 0.15);
+      --card-bg: rgba(40, 5, 10, 0.75);
+      --border-gold: rgba(212, 175, 55, 0.3);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: #fff0f2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .scene {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* Ambient Gold Particle Background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      animation: floatUp linear forwards;
+      opacity: 0;
+      color: var(--gold-solid);
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(105vh) scale(0.5) rotate(0deg); opacity: 0; }
+      20%  { opacity: 0.6; }
+      80%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1) rotate(45deg); opacity: 0; }
+    }
+
+    /* Gold Gradient Text */
+    .gold-text {
+      background: var(--text-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .title-top {
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      z-index: 2;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Interactive Gift Box */
+    .gift-wrapper {
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+      filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5));
+    }
+
+    .gift-wrapper:hover { 
+      transform: scale(1.08) translateY(-8px); 
+    }
+    .gift-wrapper:active { transform: scale(0.96); }
+
+    .shake {
+      animation: shake 0.6s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-8deg) scale(1.05); }
+      30% { transform: rotate(7deg) scale(1.05); }
+      45% { transform: rotate(-5deg) scale(1.03); }
+      60% { transform: rotate(4deg) scale(1.03); }
+      75% { transform: rotate(-2deg) scale(1); }
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: rgba(255, 240, 242, 0.6);
+      margin-top: 2.5rem;
+      text-align: center;
+      letter-spacing: 0.08em;
+      animation: pulse 2.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50% { opacity: 0.9; transform: translateY(-3px); }
+    }
+
+    /* Luxury Crimson Card Reveal */
+    .card-reveal {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 450px;
+      width: 100%;
+      z-index: 3;
+      animation: popIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(50px) scale(0.92); opacity: 0; }
+      to   { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .card-reveal.show { display: flex; }
+
+    .love-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      border-radius: 28px;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-emoji { 
+      font-size: 3.5rem; 
+      margin-bottom: 1.5rem; 
+      filter: drop-shadow(0 0 15px rgba(212,175,55,0.3)); 
+    }
+
+    .card-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 240, 242, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .hearts-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartbeat 2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+      background: var(--text-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .heart-beat:nth-child(2) { animation-delay: 0.25s; }
+    .heart-beat:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes heartbeat {
+      0%, 100%, 70% { transform: scale(1); }
+      10%, 40% { transform: scale(1.3); filter: drop-shadow(0 0 8px rgba(212,175,55,0.6)); }
+      25% { transform: scale(1.15); }
+    }
+
+    .card-message {
+      font-size: 1rem;
+      color: rgba(255, 240, 242, 0.85);
+      line-height: 1.8;
+      border-left: 2px solid var(--gold-solid);
+      padding-left: 1.25rem;
+      text-align: left;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Premium Button */
+    .btn-customize {
+      background: transparent;
+      border: 1px solid var(--gold-solid);
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #fff;
+      background: var(--gold-light);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-customize:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #b89228 100%);
+      color: #1a0104;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      border-color: transparent;
+    }
+
+    /* Luxury Edit Panel */
+    .edit-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 450px;
+      background: #230206;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      border-radius: 28px;
+      padding: 2.5rem;
+      z-index: 3;
+    }
+
+    .edit-panel.show { display: flex; animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .edit-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .edit-panel label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 240, 242, 0.5);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    .edit-panel input,
+    .edit-panel textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      outline: none;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .edit-panel input:focus,
+    .edit-panel textarea:focus {
+      border-color: var(--gold-solid);
+      background: rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+    }
+
+    .edit-panel textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+    .btn-row { display: flex; gap: 12px; margin-top: 1rem; }
+
+    .btn-save {
+      flex: 1.5;
+      background: linear-gradient(135deg, #ffe0a3 0%, #d4af37 100%);
+      color: #1a0104;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); }
+
+    .btn-cancel {
+      flex: 1;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    #giftView {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div id="giftView">
+    <p class="title-top gold-text">A Special Delivery For You</p>
+
+    <div class="gift-wrapper" id="giftBox" onclick="openGift()" title="Sentuh untuk membuka kado">
+      <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="redBox" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a81326"/>
+            <stop offset="100%" stop-color="#540510"/>
+          </linearGradient>
+          <linearGradient id="redLid" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#cf1b33"/>
+            <stop offset="100%" stop-color="#8a0c1c"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffe699"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#9c7a14"/>
+          </linearGradient>
+        </defs>
+        
+        <ellipse cx="110" cy="200" rx="70" ry="12" fill="#000000" opacity="0.6" filter="blur(4px)" />
+        
+        <rect x="40" y="100" width="140" height="90" rx="14" fill="url(#redBox)" stroke="#6e0714" stroke-width="1.5" />
+        
+        <rect x="100" y="100" width="20" height="90" fill="url(#goldGrad)" />
+        
+        <rect x="30" y="76" width="160" height="28" rx="8" fill="url(#redLid)" stroke="#540510" stroke-width="1" />
+        
+        <rect x="30" y="85" width="160" height="10" fill="url(#goldGrad)" />
+        
+        <path d="M105,76 C65,35 55,68 105,76 Z" fill="url(#goldGrad)" opacity="0.95" />
+        <path d="M115,76 C155,35 165,68 115,76 Z" fill="url(#goldGrad)" opacity="0.95" />
+        
+        <circle cx="110" cy="76" r="10" fill="#fff1b8" stroke="#9c7a14" stroke-width="1" />
+      </svg>
+    </div>
+
+    <p class="hint">Sentuh kado untuk membuka</p>
+  </div>
+
+  <div class="card-reveal" id="cardReveal">
+    <div class="love-card">
+      <div class="card-emoji">🎁</div>
+      <div class="card-title gold-text" id="cardTitle">Selamat Ulang Tahun!</div>
+      <div class="card-sub" id="cardSub">Hari ini adalah harimu yang paling istimewa</div>
+      <div class="hearts-row">
+        <span class="heart-beat">✦</span>
+        <span class="heart-beat">★</span>
+        <span class="heart-beat">✦</span>
+      </div>
+      <p class="card-message" id="cardMessage">
+        Di hari spesialmu ini, aku ingin kamu tahu betapa berharganya dirimu. 
+        Semoga tahun ini penuh dengan kebahagiaan, kedamaian, dan pencapaian indah yang melimpah. 
+        Terima kasih sudah menjadi versi terbaik dari dirimu dan selalu membawa kehangatan. ❤️
+      </p>
+      <button class="btn-customize" onclick="showEdit()">✏️ Ubah teks</button>
+    </div>
+  </div>
+
+  <div class="edit-panel" id="editPanel">
+    <h3 class="gold-text">Ubah isi ucapan</h3>
+    <div>
+      <label>Judul Ucapan</label>
+      <input type="text" id="inTitle" placeholder="Selamat Ulang Tahun!"/>
+    </div>
+    <div>
+      <label>Subjudul</label>
+      <input type="text" id="inSub" placeholder="Hari ini adalah harimu yang paling istimewa"/>
+    </div>
+    <div>
+      <label>Pesan Spesial</label>
+      <textarea id="inMsg" placeholder="Tulis pesan terbaikmu di sini..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-save" onclick="saveEdit()">Simpan Perubahan</button>
+      <button class="btn-cancel" onclick="hideEdit()">Batal</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Luxury gold ambient particles
+  const elements = ['✨','★','✦','•'];
+
+  function spawnParticle() {
+    const el = document.createElement('div');
+    el.className = 'heart-float';
+    el.textContent = elements[Math.floor(Math.random() * elements.length)];
+    el.style.left = Math.random() * 95 + '%';
+    el.style.fontSize = (8 + Math.random() * 12) + 'px';
+    const dur = 5 + Math.random() * 5;
+    el.style.animationDuration = dur + 's';
+    document.getElementById('heartsBg').appendChild(el);
+    setTimeout(() => el.remove(), dur * 1000);
+  }
+
+  setInterval(spawnParticle, 800);
+
+  let opened = false;
+
+  function openGift() {
+    if (opened) return;
+    const box = document.getElementById('giftBox');
+    box.classList.add('shake');
+    setTimeout(() => {
+      box.classList.remove('shake');
+      opened = true;
+      document.getElementById('giftView').style.display = 'none';
+      const reveal = document.getElementById('cardReveal');
+      reveal.classList.add('show');
+      launchConfetti();
+    }, 600);
+  }
+
+  function launchConfetti() {
+    // Luxury theme confetti: Metallic Gold, Dark Crimson, Rose Gold, Pale Amber, Diamond White
+    const colors = ['#d4af37', '#ffe699', '#a81326', '#f7cad0', '#ffffff', '#9c7a14'];
+    const shapes = ['circle', 'square'];
+    
+    for (let i = 0; i < 100; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-20px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.width  = (5 + Math.random() * 6) + 'px';
+        c.style.height = (5 + Math.random() * 9) + 'px';
+        if(shapes[Math.floor(Math.random() * 2)] === 'circle') {
+            c.style.borderRadius = '50%';
+        }
+        c.style.animationDuration = (1.8 + Math.random() * 2.2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 20);
+    }
+  }
+
+  function showEdit() {
+    document.getElementById('inTitle').value = document.getElementById('cardTitle').textContent.trim();
+    document.getElementById('inSub').value   = document.getElementById('cardSub').textContent.trim();
+    document.getElementById('inMsg').value   = document.getElementById('cardMessage').textContent.trim();
+    document.getElementById('editPanel').classList.add('show');
+    document.getElementById('cardReveal').style.display = 'none';
+  }
+
+  function hideEdit() {
+    document.getElementById('editPanel').classList.remove('show');
+    document.getElementById('cardReveal').style.display = 'flex';
+  }
+
+  function saveEdit() {
+    const t = document.getElementById('inTitle').value.trim();
+    const s = document.getElementById('inSub').value.trim();
+    const m = document.getElementById('inMsg').value.trim();
+    if (t) document.getElementById('cardTitle').textContent = t;
+    if (s) document.getElementById('cardSub').textContent   = s;
+    if (m) document.getElementById('cardMessage').textContent = m;
+    hideEdit();
+    launchConfetti();
+  }
+</script>
+
+</body>
+</html>
